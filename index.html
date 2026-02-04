@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Star Fleet — Night Shift Dashboard (v2)</title>
+  <style>
+    :root{
+      --bg:#0b0b0c; --panel:#121214; --panel2:#17171a; --text:#f4f4f6; --muted:#b9bac2;
+      --gold:#d7b35a; --gold2:#f2d68a; --red:#ff5c5c; --amber:#ffbf3c; --green:#48d17d; --line:#2a2a30;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+    html,body{height:100%;margin:0;background:radial-gradient(1000px 700px at 50% 10%, rgba(215,179,90,.12), transparent 55%), var(--bg); color:var(--text); font-family:var(--sans);}
+    .wrap{max-width:1200px; margin:30px auto; padding:0 18px 48px;}
+    h1{margin:0 0 6px; font-weight:850; letter-spacing:.2px;}
+    .sub{color:var(--muted); margin-bottom:18px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    .pill{display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; border:1px solid rgba(215,179,90,.22); color:rgba(242,214,138,.95); background:rgba(0,0,0,.25)}
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:14px;}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border:1px solid rgba(215,179,90,.18);
+      border-radius:18px; padding:14px 14px 12px; box-shadow:0 18px 60px rgba(0,0,0,.45);}
+    .kpi{grid-column: span 3;}
+    .kpi .label{color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.12em;}
+    .kpi .value{font-size:28px; font-weight:850; margin-top:6px;}
+    .kpi .hint{color:rgba(185,186,194,.85); font-size:12px; margin-top:4px;}
+    .wide{grid-column: span 12;}
+    .half{grid-column: span 6;}
+    .third{grid-column: span 4;}
+
+    .barrow{display:flex; gap:10px; align-items:center; margin:10px 0;}
+    .barlabel{width:170px; color:var(--muted); font-size:13px;}
+    .bar{flex:1; height:10px; border-radius:999px; background:#1b1b20; border:1px solid #2b2b32; overflow:hidden;}
+    .fill{height:100%; background:linear-gradient(90deg, rgba(215,179,90,.9), rgba(242,214,138,.9)); width:0;}
+    .barval{width:80px; text-align:right; font-family:var(--mono); font-size:12px; color:rgba(242,214,138,.95)}
+
+    table{width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border-radius:14px;}
+    th,td{padding:10px 10px; border-bottom:1px solid var(--line); font-size:13px;}
+    th{color:rgba(185,186,194,.9); text-transform:uppercase; letter-spacing:.1em; font-size:11px; text-align:left; background:rgba(0,0,0,.25)}
+    tr:last-child td{border-bottom:none;}
+    .tag{display:inline-block; padding:3px 8px; border-radius:999px; font-size:11px; border:1px solid rgba(215,179,90,.22); color:rgba(242,214,138,.95); background:rgba(0,0,0,.25)}
+    .footer{margin-top:10px; color:rgba(185,186,194,.7); font-size:12px;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Star Fleet — Night Shift Dashboard <span class="pill">v2</span></h1>
+    <div class="sub">
+      <span class="pill">Window: last 30 days</span>
+      <span class="pill">Generated: 2/4/2026, 2:01:39 PM PT</span>
+      <span class="pill">Billing days captured: 8</span>
+    </div>
+
+    <div class="grid">
+      <div class="card kpi">
+        <div class="label">Total ROs</div>
+        <div class="value">410</div>
+        <div class="hint">Across 28 nights</div>
+      </div>
+      <div class="card kpi">
+        <div class="label">Completion rate</div>
+        <div class="value">96.8%</div>
+        <div class="hint">397 complete / 13 incomplete</div>
+      </div>
+      <div class="card kpi">
+        <div class="label">Collected (billing)</div>
+        <div class="value">$60,687.88</div>
+        <div class="hint">From 3pm billing reports</div>
+      </div>
+      <div class="card kpi">
+        <div class="label">Collected per completed RO</div>
+        <div class="value">$152.87</div>
+        <div class="hint">(Collected $) / (Completed ROs)</div>
+      </div>
+
+      <div class="card half">
+        <h2 style="margin:0 0 10px; font-size:16px;">Blockers (nights flagged, last 30d)</h2>
+        <div class="barrow"><div class="barlabel">Access / keys</div><div class="bar"><div class="fill" style="width:14%"></div></div><div class="barval">4/28</div></div>
+<div class="barrow"><div class="barlabel">Parts issues</div><div class="bar"><div class="fill" style="width:29%"></div></div><div class="barval">8/28</div></div>
+<div class="barrow"><div class="barlabel">Tools / scanner</div><div class="bar"><div class="fill" style="width:25%"></div></div><div class="barval">7/28</div></div>
+<div class="barrow"><div class="barlabel">Time overrun</div><div class="bar"><div class="fill" style="width:14%"></div></div><div class="barval">4/28</div></div>
+<div class="barrow"><div class="barlabel">Not onsite / not found</div><div class="bar"><div class="fill" style="width:0%"></div></div><div class="barval">0/28</div></div>
+        <div class="footer">These are keyword signals from dispatcher notes. Next step: tag blockers per RO (not just per night).</div>
+      </div>
+
+      <div class="card half">
+        <h2 style="margin:0 0 10px; font-size:16px;">Repeat / stuck ROs (last 30d)</h2>
+        
+  <table>
+    <thead><tr><th>RO#</th><th>Appearances</th><th>Notes</th></tr></thead>
+    <tbody><tr><td><span class="tag">6477</span></td><td>3 nights</td><td>Last seen 2026-01-30</td></tr>
+<tr><td><span class="tag">6528</span></td><td>3 nights</td><td>Last seen 2026-01-29</td></tr>
+<tr><td><span class="tag">6596</span></td><td>3 nights</td><td>Last seen 2026-01-28</td></tr>
+<tr><td><span class="tag">6522</span></td><td>3 nights</td><td>Last seen 2026-01-29</td></tr>
+<tr><td><span class="tag">6567</span></td><td>3 nights</td><td>Last seen 2026-01-30</td></tr>
+<tr><td><span class="tag">6545</span></td><td>2 nights</td><td>Last seen 2026-01-23</td></tr>
+<tr><td><span class="tag">6362</span></td><td>2 nights</td><td>Last seen 2026-01-23</td></tr>
+<tr><td><span class="tag">6581</span></td><td>2 nights</td><td>Last seen 2026-01-23</td></tr>
+<tr><td><span class="tag">6552</span></td><td>2 nights</td><td>Last seen 2026-01-29</td></tr>
+<tr><td><span class="tag">6583</span></td><td>2 nights</td><td>Last seen 2026-01-28</td></tr>
+<tr><td><span class="tag">6418</span></td><td>2 nights</td><td>Last seen 2026-01-26</td></tr>
+<tr><td><span class="tag">6525</span></td><td>2 nights</td><td>Last seen 2026-01-30</td></tr>
+<tr><td><span class="tag">6551</span></td><td>2 nights</td><td>Last seen 2026-01-27</td></tr>
+<tr><td><span class="tag">6605</span></td><td>2 nights</td><td>Last seen 2026-01-27</td></tr>
+<tr><td><span class="tag">6544</span></td><td>2 nights</td><td>Last seen 2026-01-28</td></tr></tbody>
+  </table>
+        <div class="footer">These are the highest-ROI targets: every repeat RO creates churn and delay.</div>
+      </div>
+
+      <div class="card half">
+        <h2 style="margin:0 0 10px; font-size:16px;">Money (last 30d)</h2>
+        
+  <table>
+    <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+    <tbody><tr><td><span class="tag">Collected</span></td><td>$60,687.88</td></tr>
+<tr><td><span class="tag">Approved total (workable + not)</span></td><td>$195,798.08</td></tr>
+<tr><td><span class="tag">Workable pre-approved</span></td><td>$107,985.35</td></tr>
+<tr><td><span class="tag">Not-workable pre-approved</span></td><td>$87,812.73</td></tr>
+<tr><td><span class="tag">Billing days captured</span></td><td>8</td></tr></tbody>
+  </table>
+        <div class="footer">If billing days captured is low, money totals are partial.</div>
+      </div>
+
+      <div class="card half">
+        <h2 style="margin:0 0 10px; font-size:16px;">Mechanics — hours worked (last 30d)</h2>
+        
+  <table>
+    <thead><tr><th>Tech</th><th>Hours</th><th>Units</th></tr></thead>
+    <tbody><tr><td><span class="tag">Aidan Burk</span></td><td>116.25</td><td>hrs</td></tr>
+<tr><td><span class="tag">Alex Rodriguez</span></td><td>104.18</td><td>hrs</td></tr>
+<tr><td><span class="tag">Alex Franco</span></td><td>55.33</td><td>hrs</td></tr>
+<tr><td><span class="tag">Adoni Cerrato</span></td><td>42.50</td><td>hrs</td></tr>
+<tr><td><span class="tag">Matt Sommerfeldt</span></td><td>30.08</td><td>hrs</td></tr>
+<tr><td><span class="tag">Jennifer Walters</span></td><td>21.17</td><td>hrs</td></tr></tbody>
+  </table>
+        <div class="footer">This is hours only (from clock-in/out). Productivity by RO/tech is next.</div>
+      </div>
+
+      <div class="card wide">
+        <h2 style="margin:0 0 10px; font-size:16px;">Next actions (profit-first)</h2>
+        <ol style="margin:0; padding-left:18px; color:rgba(244,244,246,.95)">
+          <li><strong>Repeat RO kill list</strong>: assign an owner to the top 10 repeats and clear them (parts/approval/key/diag).</li>
+          <li><strong>Parts accuracy loop</strong>: log every wrong/missing part by RO + vendor + ordered-by and review weekly.</li>
+          <li><strong>Keys/access compliance</strong>: simple rule + escalation when keys are missing at dispatch time.</li>
+        </ol>
+        <div class="footer">Generated from the collected night emails + billing reports. This HTML is read-only and shareable.</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
